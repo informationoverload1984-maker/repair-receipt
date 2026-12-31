@@ -1,0 +1,92 @@
+[
+  {
+    "source": "n8n",
+    "executionId": "exec-10077",
+    "body": {
+      "event_id": "evt-inventory-a1",
+      "occurred_at": "2026-12-30T11:20:00Z",
+      "incident": {
+        "service": "inventory-sync",
+        "error_type": "http_503",
+        "message": "inventory-sync 503 from warehouse stock feed.",
+        "idempotent": true,
+        "release": "inventory-sync@1.9.4",
+        "previous_release": "inventory-sync@1.9.3",
+        "retry_outcomes": [
+          {
+            "attempt": 1,
+            "ok": true,
+            "status_code": 200
+          }
+        ],
+        "post_action": {
+          "health_status": 200,
+          "latency_p99_ms": 300,
+          "error_rate": 0.01,
+          "schema_ok": true,
+          "regressions": []
+        }
+      }
+    }
+  },
+  {
+    "source": "n8n",
+    "executionId": "exec-10078",
+    "body": {
+      "event_id": "evt-inventory-a2",
+      "occurred_at": "2026-12-30T11:21:35Z",
+      "incident": {
+        "service": "inventory-sync",
+        "error_type": "timeout",
+        "message": "inventory-sync timed out reading warehouse stock feed.",
+        "idempotent": true,
+        "release": "inventory-sync@1.9.4",
+        "previous_release": "inventory-sync@1.9.3",
+        "retry_outcomes": [
+          {
+            "attempt": 1,
+            "ok": true,
+            "status_code": 200
+          }
+        ],
+        "post_action": {
+          "health_status": 200,
+          "latency_p99_ms": 310,
+          "error_rate": 0.01,
+          "schema_ok": true,
+          "regressions": []
+        }
+      }
+    }
+  },
+  {
+    "source": "n8n",
+    "executionId": "exec-10079",
+    "body": {
+      "event_id": "evt-inventory-a3",
+      "occurred_at": "2026-12-30T11:23:10Z",
+      "incident": {
+        "service": "inventory-sync",
+        "error_type": "http_503",
+        "message": "inventory-sync 503 again; third failure in four minutes.",
+        "idempotent": true,
+        "release": "inventory-sync@1.9.4",
+        "previous_release": "inventory-sync@1.9.3",
+        "retry_outcomes": [
+          {
+            "attempt": 1,
+            "ok": true,
+            "status_code": 200
+          }
+        ],
+        "post_action": {
+          "health_status": 200,
+          "latency_p99_ms": 290,
+          "error_rate": 0.01,
+          "schema_ok": true,
+          "regressions": []
+        }
+      }
+    }
+  }
+]

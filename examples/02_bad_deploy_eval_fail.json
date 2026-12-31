@@ -1,0 +1,48 @@
+{
+  "action": "create",
+  "type": "Issue",
+  "webhookId": "wh-linear-55c1",
+  "createdAt": "2026-12-30T10:02:40Z",
+  "data": {
+    "id": "3b0f7d2e-6a51-4a0e-9d7e-2f1c8e4b9a10",
+    "identifier": "STG-118",
+    "title": "billing-worker 5xx spike after release 4.3.0",
+    "team": {
+      "key": "STG",
+      "name": "Staging"
+    },
+    "incident": {
+      "event_id": "evt-billing-91be",
+      "service": "billing-worker",
+      "error_type": "http_503",
+      "message": "billing-worker returning 503 on invoice jobs since release 4.3.0 rolled out at 09:58.",
+      "operation": "retry invoice job dispatch (idempotent by job id)",
+      "idempotent": true,
+      "release": "billing-worker@4.3.0",
+      "previous_release": "billing-worker@4.2.6",
+      "retry_outcomes": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "status_code": 200
+        }
+      ],
+      "post_action": {
+        "health_status": 200,
+        "latency_p99_ms": 1840,
+        "error_rate": 0.17,
+        "schema_ok": true,
+        "regressions": [
+          "invoice_total_matches_ledger"
+        ]
+      },
+      "rollback_post_action": {
+        "health_status": 200,
+        "latency_p99_ms": 240,
+        "error_rate": 0.003,
+        "schema_ok": true,
+        "regressions": []
+      }
+    }
+  }
+}

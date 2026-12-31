@@ -1,0 +1,38 @@
+{
+  "source": "n8n",
+  "workflowId": "wf-staging-triage",
+  "executionId": "exec-10041",
+  "body": {
+    "event_id": "evt-checkout-7f3a",
+    "occurred_at": "2026-12-30T09:14:02Z",
+    "incident": {
+      "service": "checkout-api",
+      "error_type": "timeout",
+      "message": "Upstream payment gateway timed out after 5000 ms on POST /checkout/confirm. Write outcome unknown.",
+      "operation": "POST /checkout/confirm (idempotency key required)",
+      "idempotent": true,
+      "release": "checkout-api@2.8.1",
+      "previous_release": "checkout-api@2.8.0",
+      "retry_outcomes": [
+        {
+          "attempt": 1,
+          "ok": false,
+          "status_code": 504,
+          "error_type": "timeout"
+        },
+        {
+          "attempt": 2,
+          "ok": true,
+          "status_code": 200
+        }
+      ],
+      "post_action": {
+        "health_status": 200,
+        "latency_p99_ms": 212,
+        "error_rate": 0.004,
+        "schema_ok": true,
+        "regressions": []
+      }
+    }
+  }
+}
